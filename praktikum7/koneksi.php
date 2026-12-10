@@ -1,20 +1,20 @@
 <?php
-$host = 'localhost';
-$dbname = 'toko_laptop';
-$username = 'root';
-$password = ''; // Password default XAMPP biasanya kosong
+
+$host     = "localhost";
+$database = "perpustakaan";
+$username = "root";
+$password = "";
+
+$dsn = "mysql:host=$host;dbname=$database;charset=utf8mb4";
 
 try {
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-        $username,
-        $password,
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-        ]
-    );
+    $pdo = new PDO($dsn, $username, $password, [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false
+    ]);
+    echo "Berhasil terhubung ke database";
 } catch (PDOException $e) {
-    exit('Koneksi database gagal. Periksa XAMPP dan pengaturan database.');
+    error_log($e->getMessage());
+    exit("maaf, tidak dapat terhubung ke database.");
 }
-?>
