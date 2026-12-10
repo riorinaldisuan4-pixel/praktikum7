@@ -1,7 +1,9 @@
-CREATE DATABASE IF NOT EXISTS toko_laptop
-CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-USE toko_laptop;
+CREATE DATABASE IF NOT EXISTS toko_hp
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE toko_hp;
 
 CREATE TABLE IF NOT EXISTS produk (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -12,13 +14,13 @@ CREATE TABLE IF NOT EXISTS produk (
 );
 
 INSERT INTO produk (nama_produk, merek, harga, stok) VALUES
-('ASUS VivoBook 14', 'ASUS', 7499000, 5),
-('ASUS TUF Gaming F15', 'ASUS', 13999000, 3),
-('Lenovo IdeaPad Slim 3', 'Lenovo', 6899000, 7),
-('Lenovo LOQ 15', 'Lenovo', 12499000, 2),
-('Acer Aspire 5', 'Acer', 8299000, 4),
-('Acer Nitro V 15', 'Acer', 11999000, 1),
-('HP 14s', 'HP', 6999000, 6),
-('HP Victus 15', 'HP', 13499000, 2),
-('MacBook Air M2', 'Apple', 16999000, 3),
-('MacBook Pro 14', 'Apple', 28999000, 1);
+('Samsung Galaxy A15', 'Samsung', 2499000, 5),
+('Samsung Galaxy A55 5G', 'Samsung', 5999000, 3),
+('iPhone 13', 'Apple', 8999000, 4),
+('iPhone 15', 'Apple', 12999000, 2),
+('Xiaomi Redmi Note 13', 'Xiaomi', 2299000, 7),
+('Xiaomi 14T', 'Xiaomi', 6499000, 3),
+('OPPO A60', 'OPPO', 2499000, 6),
+('OPPO Reno 12 5G', 'OPPO', 5999000, 2),
+('Vivo Y28', 'Vivo', 2399000, 4),
+('Vivo V40 5G', 'Vivo', 5999000, 1);
